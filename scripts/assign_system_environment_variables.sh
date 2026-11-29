@@ -72,6 +72,10 @@ GMS_USER_SPAWNING_SCRIPTS="${GMS_SCRIPTS}/spawn"
 # Holds narrow-focused scripts to be individually accessed by make recipes
 GMS_UTILITIES="${GENOMAC_SYSTEM_LOCAL_DIRECTORY}/utilities"
 
+############### External web-site links
+BETTERTOUCHTOOL_APP_DOWNLOAD_LINK="https://folivora.ai/releases/BetterTouchTool_6.zip"
+OFFICETIME_APP_DOWNLOAD_LINK="https://officetime.net/downloads/v3/OfficeTime.dmg"
+
 #############################################
 #                  Other
 
