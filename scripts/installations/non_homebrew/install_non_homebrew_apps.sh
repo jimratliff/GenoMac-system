@@ -3,6 +3,7 @@
 # Source the function file(s)
 # source "${GMS_NON_HOMEBREW_INSTALL_SCRIPTS}/helpers_for_non_homebrew_installations.sh"
 source "${GMS_NON_HOMEBREW_INSTALL_SCRIPTS}/install_alan_app.sh"
+source "${GMS_NON_HOMEBREW_INSTALL_SCRIPTS}/install_linkler.sh"
 source "${GMS_NON_HOMEBREW_INSTALL_SCRIPTS}/install_bettertouchtool.sh"
 # source "${GMS_NON_HOMEBREW_INSTALL_SCRIPTS}/install_app_from_github_zip.sh"
 source "${GMS_NON_HOMEBREW_INSTALL_SCRIPTS}/install_hiarcs_chess_explorer_pro.sh"
@@ -43,6 +44,9 @@ function install_non_homebrew_apps_sans_Dropbox() {
 
   report_action_taken "Install Alan.app to highlight prominently the active window"
   install_alan_app                                 # scripts/installations/non_homebrew/install_alan_app.sh
+
+  report_action_taken "Install Linkler.app to manage browser-independent bookmarks"
+  install_linkler                                  # scripts/installations/non_homebrew/install_linkler.sh
 
   report_action_taken "Install utiluti utility to set the default app associated with document types, etc."
   install_utiluti                                  # scripts/installations/non_homebrew/install_utiluti.sh
