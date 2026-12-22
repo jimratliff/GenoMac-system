@@ -58,6 +58,9 @@ function install_via_homebrew() {
   report_action_taken "Cleans up Homebrew caches and old versions"
   brew cleanup ; success_or_not
 
+  # Post-install integrity check
+  brew linkage --test ; success_or_not
+
   # Sets state to indicate that Homebrew has been used at least once to install apps
   # This ensures basic existence of non-builtin apps on which other parts of GenoMac-system relies
   set_genomac_system_state "$PERM_HOMEBREW_HAS_INSTALLED_APPS_AT_LEAST_ONCE"
