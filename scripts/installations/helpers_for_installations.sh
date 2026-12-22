@@ -97,7 +97,13 @@ function install_bundle_from_github_zip() {
   curl -fsSL "$zip_url" -o "$temp_dir/$zip_filename" ; success_or_not
 
   report_action_taken "Unzipping ${zip_filename}"
-  unzip -q "$temp_dir/$zip_filename" -d "$temp_dir" ; success_or_not
+  # macOS reported Linkler 1.0 as damaged after extraction with unzip.
+  # The same ZIP produced a working app with both Finder and ditto.
+  # unzip -q "$temp_dir/$zip_filename" -d "$temp_dir" ; success_or_not
+
+  # Use ditto to restore macOS metadata. unzip can leave AppleDouble (._*) files
+  # inside a signed bundle, which may interfere with signature verification.
+  /usr/bin/ditto -x -k "$temp_dir/$zip_filename" "$temp_dir" ; success_or_not
 
   if [[ -n "$bundle_id" ]]; then
     report_action_taken "If running, I will quit bundle ${bundle_id}"
