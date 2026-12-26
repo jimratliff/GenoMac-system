@@ -9,7 +9,7 @@ function install_linkler() {
   local app_name="Linkler.app"
   local repo_slug="jimratliff/linkler"
   local pinned_tag="v1.0"
-  local zip_filename="Linkler-1.0.zip"
+  local zip_filename="Linkler-1.0.1.zip"
   local applications_dir="/Applications"
   local bundle_id="$BUNDLE_ID_LINKLER"     # com.virtualperfection.linkler
 
